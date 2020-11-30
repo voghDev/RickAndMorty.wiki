@@ -95,6 +95,7 @@ class $name$ViewModel(
     }
 
     fun onBackPressed() {
+        viewNavigationState.value = NavigationState.Close
     }
 }
 
@@ -111,11 +112,11 @@ import com.devengo.presentation.views.base.BaseFragment
 import com.devengo.presentation.views.base.BaseViewModel
 import org.koin.android.viewmodel.ext.android.viewModel
 
-class $NAME$Fragment : BaseFragment() {
+class $class$Fragment : BaseFragment() {
     override val layoutId: Int = R.layout.$layout$_fragment
-    override val viewModel: $NAME$ViewModel by viewModel()
+    override val viewModel: $class$ViewModel by viewModel()
 
-    private val viewModelContract by viewModelContract<$NAME$Contract>()
+    private val viewModelContract by viewModelContract<$class$Contract>()
 
     override fun setupObservers() {
         viewModel.state.observe(this, Observer { manageState(it) })
@@ -123,16 +124,16 @@ class $NAME$Fragment : BaseFragment() {
 
     private fun manageState(state: BaseViewModel.State) {
         when (state) {
-            $NAME$ViewModel.State.Default -> {
+            $class$ViewModel.State.Default -> {
             }
         }
     }
 
     companion object {
-        const val TAG = "$UPPERCASENAME$_FRAGMENT"
+        const val TAG = "$upperCaseClassName$_FRAGMENT"
 
-        fun <T : $NAME$Contract> newInstance(contract: Class<T>): $NAME$Fragment {
-            return $NAME$Fragment()
+        fun <T : $class$Contract> newInstance(contract: Class<T>): $class$Fragment {
+            return $class$Fragment()
                 .apply { arguments = registerViewModelContract(contract) }
         }
     }
