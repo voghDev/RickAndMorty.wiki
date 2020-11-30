@@ -12,6 +12,7 @@ import com.devengo.presentation.R
 import com.devengo.presentation.views.base.BaseActivity
 import com.devengo.presentation.views.base.BaseViewModel
 import kotlinx.android.synthetic.main.$layout$_activity.*
+import kotlinx.android.synthetic.main.toolbar_back.*
 import org.koin.android.viewmodel.ext.android.viewModel
 
 class $class$Activity : BaseActivity() {
@@ -26,18 +27,32 @@ class $class$Activity : BaseActivity() {
     }
 
     override fun setupObservers() {
+        viewModel.state.observe(this, Observer { manageState(it) })
         viewModel.navigationState.observe(this, Observer { manageNavigation(it) })
-        confirm_button.onClick { viewModel.confirmButtonClicked() }
     }
 
     override fun manageState(state: BaseViewModel.State) {
+        when (state) {
+            $class$ViewModel.State.Default -> {
+                setupToolbar()
+                setToolbarTitle()
+            }
+        }
     }
 
     private fun manageNavigation(state: $class$ViewModel.NavigationState) {
         when (state) {
-            is $class$ViewModel.NavigationState.Close -> 
+            is $class$ViewModel.NavigationState.Close ->
                 finish()
         }
+    }
+
+    private fun setupToolbar() {
+        toolbar_back_image.setOnClickListener { viewModel.onBackPressed() }
+    }
+
+    private fun setToolbarTitle() {
+        toolbar_title.text = getString(R.string.$layout$_title)
     }
 }
 
@@ -52,22 +67,26 @@ import com.devengo.domain.errors.Failure
 import com.devengo.domain.logger.BusinessLogger
 import com.devengo.presentation.views.base.BaseViewModel
 
-class $class$ViewModel(
-    private val logger: BusinessLogger
+class $name$ViewModel(
+        logger: BusinessLogger
 ) : BaseViewModel(logger) {
-
-    sealed class NavigationState {
-        object Close : NavigationState()
-    }
-
     sealed class State : BaseViewModel.State() {
-        object Default : State()
         object Loading : State()
+        object Default : State()
         data class Error(val failure: Failure) : State()
     }
 
+    sealed class Navigation {
+        object $destination$ : Navigation()
+    }
+
+    sealed class NavigationState {
+        data class Navigate(val navigation: Navigation) : NavigationState()
+        object Close : NavigationState()
+    }
+
     val navigationState: LiveData<NavigationState>
-        get() = viewNavigationState
+    get() = viewNavigationState
 
     private val viewNavigationState = MutableLiveData<NavigationState>()
 
@@ -76,9 +95,49 @@ class $class$ViewModel(
     }
 
     fun onBackPressed() {
-        viewNavigationState.value = NavigationState.Close
     }
 }
+
+```
+
+### BaseFragment
+
+```
+import androidx.lifecycle.Observer
+import com.devengo.presentation.common.registerViewModelContract
+import com.devengo.presentation.common.viewModelContract
+import com.devengo.presentation.R
+import com.devengo.presentation.views.base.BaseFragment
+import com.devengo.presentation.views.base.BaseViewModel
+import org.koin.android.viewmodel.ext.android.viewModel
+
+class $NAME$Fragment : BaseFragment() {
+    override val layoutId: Int = R.layout.$layout$_fragment
+    override val viewModel: $NAME$ViewModel by viewModel()
+
+    private val viewModelContract by viewModelContract<$NAME$Contract>()
+
+    override fun setupObservers() {
+        viewModel.state.observe(this, Observer { manageState(it) })
+    }
+
+    private fun manageState(state: BaseViewModel.State) {
+        when (state) {
+            $NAME$ViewModel.State.Default -> {
+            }
+        }
+    }
+
+    companion object {
+        const val TAG = "$UPPERCASENAME$_FRAGMENT"
+
+        fun <T : $NAME$Contract> newInstance(contract: Class<T>): $NAME$Fragment {
+            return $NAME$Fragment()
+                .apply { arguments = registerViewModelContract(contract) }
+        }
+    }
+}
+
 ```
 
 ### Guidelines
