@@ -141,7 +141,45 @@ class $class$Fragment : BaseFragment() {
 
 ```
 
+### VM
+
+```
+viewModel {
+    $class$ViewModel($args$)
+}
+```
+
 ### Guidelines
+
+```
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/vertical_left_guideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="@dimen/default_vertical_left_guideline" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/vertical_right_guideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="@dimen/default_vertical_right_guideline" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/horizontal_top_guideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="@dimen/default_horizontal_top_guideline" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/horizontal_bottom_guideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="@dimen/default_horizontal_bottom_guideline" />
+```
 
 ### Toolbar
 
